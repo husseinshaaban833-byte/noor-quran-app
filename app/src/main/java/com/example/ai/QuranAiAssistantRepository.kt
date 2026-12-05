@@ -81,12 +81,14 @@ class QuranAiAssistantRepository(private val quranRepository: QuranRepository) {
         }
 
         val fullPrompt = """
-            $contextBuilder
-            
-            سؤال المستخدم: $userQuery
-        """.trimIndent()
+    $contextBuilder
 
-        try {
+    سؤال المستخدم: $userQuery
+""".trimIndent()
+
+val accumulated = StringBuilder()
+
+try {
     withTimeout(60_000L) {
         model.generateContentStream(fullPrompt).collect { chunk ->
             val text = chunk.text.orEmpty()
