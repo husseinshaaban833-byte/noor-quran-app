@@ -7,7 +7,7 @@ import com.google.firebase.ai.type.content
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.withTimeout
-
+import kotlinx.coroutines.TimeoutCancellationException
 data class RagCitation(
     val title: String,
     val source: String,
