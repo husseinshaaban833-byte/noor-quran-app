@@ -85,18 +85,27 @@ class QuranAiAssistantRepository(private val quranRepository: QuranRepository) {
             سؤال المستخدم: $userQuery
         """.trimIndent()
 
-        val accumulated = StringBuilder()
-        withTimeout(60_000L) {
-            model.generateContentStream(fullPrompt).collect { chunk ->
-                val text = chunk.text.orEmpty()
-                if (text.isNotEmpty()) {
-                    accumulated.append(text)
-                    emit(AiStreamChunk(accumulated.toString(), citations))
-                }
+        try {
+    withTimeout(60_000L) {
+        model.generateContentStream(fullPrompt).collect { chunk ->
+            val text = chunk.text.orEmpty()
+
+            if (text.isNotEmpty()) {
+                accumulated.append(text)
+                emit(AiStreamChunk(accumulated.toString(), citations))
             }
         }
-        if (accumulated.isEmpty()) {
-            throw IllegalStateException("لم يُرجع المساعد استجابة. يرجى المحاولة مرة أخرى.")
-        }
     }
+} catch (e: TimeoutCancellationException) {
+    throw IllegalStateException(
+        "انتهت مهلة الاتصال أثناء انتظار رد Gemini (60 ثانية).",
+        e
+    )
+} catch (e: CancellationException) {
+    throw e
+} catch (e: Exception) {
+    throw IllegalStateException(
+        "فشل الاتصال بخدمة Gemini. نوع الخطأ: ${e::class.simpleName}. التفاصيل: ${e.message}",
+        e
+    )
 }
