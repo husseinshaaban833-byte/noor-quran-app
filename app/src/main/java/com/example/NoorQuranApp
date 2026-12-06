@@ -1,0 +1,21 @@
+package com.example
+
+import android.app.Application
+import com.google.firebase.Firebase
+import com.google.firebase.appcheck.appCheck
+import com.google.firebase.appcheck.debug.DebugAppCheckProviderFactory
+import com.google.firebase.initialize
+
+class MyApp : Application() {
+    override fun onCreate() {
+        super.onCreate()
+        
+        // 1. تهيئة Firebase
+        Firebase.initialize(context = this)
+        
+        // 2. تفعيل App Check للتطوير (Debug)
+        Firebase.appCheck.installAppCheckProviderFactory(
+            DebugAppCheckProviderFactory.getInstance()
+        )
+    }
+}
