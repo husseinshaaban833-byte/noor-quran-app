@@ -3,6 +3,7 @@ package com.example.ai
 import com.example.quran.QuranRepository
 import com.google.firebase.Firebase
 import com.google.firebase.ai.ai
+import com.google.firebase.ai.type.GenerativeBackend // [تعديل] استيراد جديد مطلوب لتحديد الـ backend
 import com.google.firebase.ai.type.content
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
@@ -25,8 +26,26 @@ data class AiStreamChunk(
 class QuranAiAssistantRepository(private val quranRepository: QuranRepository) {
 
     private val model by lazy {
-        Firebase.ai.generativeModel(
+        // =====================================================================
+        // [تعديل] هنا كان أصل العطل:
+        //   كان الكود بيكتب Firebase.ai.generativeModel(...) من غير ما يحدد
+        //   الـ backend صراحة. التوثيق الرسمي الحالي لـ Firebase AI Logic
+        //   (developer.android.com/ai/gemini) بيوضح إن استدعاء generativeModel
+        //   لازم يبقى دايمًا على نتيجة استدعاء الدالة:
+        //       Firebase.ai(backend = GenerativeBackend.googleAI())
+        //   مش على الخاصية Firebase.ai مجردة. لما الـ backend مش محدد، الطلب
+        //   كان بيتوجه لمسار/إصدار API مختلف عن اللي الموديل متاح عليه فعليًا،
+        //   وده اللي ظهر في رسالة الخطأ "models/... is not found for API
+        //   version v1main". التعديل التالي بيحدد backend بشكل صريح
+        //   (Gemini Developer API، وهو المناسب لمشروع "Default Gemini
+        //   Project" اللي اتعمل من Google AI Studio).
+        // =====================================================================
+        Firebase.ai(backend = GenerativeBackend.googleAI()).generativeModel(
             modelName = "gemini-3.8-flash",
+            // لو ظهر نفس خطأ "model not found" تاني بعد هذا التعديل، فده معناه
+            // إن الموديل ده لسه مش متاح على Gemini Developer API في مشروعك/منطقتك،
+            // وساعتها جرّب موديل تاني مستقر ومتاح على نطاق أوسع، مثلاً:
+            // modelName = "gemini-2.5-flash",
             systemInstruction = content {
                 text(
                     """
