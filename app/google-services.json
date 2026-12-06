@@ -7,6 +7,43 @@
   "client": [
     {
       "client_info": {
+        "mobilesdk_app_id": "1:25125746788:android:3190a987178945751d4771",
+        "android_client_info": {
+          "package_name": "com.aistudio.nooralquran.kxmrpq"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "25125746788-m14i42de9npcgjp7qlaced4pl1k9nsam.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.aistudio.nooralquran.kxmrpq",
+            "certificate_hash": "1056afe040bea34490879de09c5a091bd55ce501"
+          }
+        },
+        {
+          "client_id": "25125746788-1ngoht9nshrsh21fceubrc8gpc536pf8.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA3fhrnI9OkxgHaDrUTM4X68H1TJLyOUgQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "25125746788-1ngoht9nshrsh21fceubrc8gpc536pf8.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
         "mobilesdk_app_id": "1:25125746788:android:1f1c5e508c1a82791d4771",
         "android_client_info": {
           "package_name": "com.aistudio.nooralquran.qrmzkw"
