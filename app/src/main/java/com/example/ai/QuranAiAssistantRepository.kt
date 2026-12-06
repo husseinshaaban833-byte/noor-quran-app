@@ -26,7 +26,7 @@ class QuranAiAssistantRepository(private val quranRepository: QuranRepository) {
 
     private val model by lazy {
         Firebase.ai.generativeModel(
-            modelName = "gemini-3-8-flash",
+            modelName = "gemini-3.8-flash",
             systemInstruction = content {
                 text(
                     """
